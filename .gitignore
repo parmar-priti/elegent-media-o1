@@ -1,0 +1,12 @@
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+credentials.json
+
+# Dependencies & tooling
+node_modules/
+.vercel/
+
+# OS files
+.DS_Store
