@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — The Elegant Media</title>
+  <meta name="description" content="Admin management portal for The Elegant Media events and client inquiries.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Admin Stylesheet -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- =======================================================================
+       ADMIN LOGIN VIEW (Frontend Mock Preview)
+       ======================================================================= -->
+  <div class="login-screen" id="adminLoginView">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/logo.png" alt="The Elegant Media" class="login-logo">
+        <span class="login-badge">Admin Workspace</span>
+      </div>
+
+      <div class="login-header">
+        <h1 class="login-title">Welcome Back</h1>
+        <p class="login-subtitle">Sign in to manage events, posters, and visitor inquiries.</p>
+      </div>
+
+      <div class="preview-notice" role="note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>
+          <strong>Frontend Preview Mode:</strong> Demo credentials:
+          <code>admin@theelegantmedia.com</code> / <code>Elegant@2026</code>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label for="loginIdentifier" class="form-label">Email or Username</label>
+          <input
+            type="text"
+            id="loginIdentifier"
+            class="form-control"
+            placeholder="admin@theelegantmedia.com"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <label for="loginPassword" class="form-label">Password</label>
+            <button type="button" class="text-link-btn" id="fillDemoBtn">Use demo credentials</button>
+          </div>
+          <div class="password-field-wrap">
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-control"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle-btn"
+              id="togglePasswordBtn"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg id="eyeIconShow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg id="eyeIconHide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-error-banner" id="loginErrorBanner" role="alert" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Sign In to Dashboard <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="login-footer-links">
+        <a href="index.html" class="back-site-link">← Back to Website</a>
+        <a href="events.html" class="back-site-link">View Public Events</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       ADMIN APPLICATION SHELL
+       ======================================================================= -->
+  <div class="admin-shell" id="adminAppShell" hidden>
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="sidebar-brand" data-nav="dashboard">
+          <img src="assets/logo.png" alt="The Elegant Media" class="sidebar-logo">
+          <div>
+            <div class="sidebar-brand-name">The Elegant Media</div>
+            <div class="sidebar-brand-role">Admin Portal</div>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Management</div>
+        <button type="button" class="sidebar-nav-item active" data-nav="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-item" data-nav="events">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Events</span>
+          <span class="sidebar-count-pill" id="sidebarEventsCount">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-item" data-nav="inquiries">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Inquiries</span>
+          <span class="sidebar-count-pill pill-accent" id="sidebarNewInquiriesCount">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-item" data-nav="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+
+        <div class="sidebar-section-label" style="margin-top: 1.5rem;">Public Website</div>
+        <a href="events.html" target="_blank" rel="noopener noreferrer" class="sidebar-external-link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Public Events Page</span>
+        </a>
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="sidebar-external-link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Agency Homepage</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile-chip">
+          <div class="admin-avatar" id="sidebarAvatar">EM</div>
+          <div class="admin-profile-meta">
+            <div class="admin-profile-name" id="sidebarAdminName">Priti Parmar</div>
+            <div class="admin-profile-email" id="sidebarAdminEmail">admin@theelegantmedia.com</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm btn-full" id="logoutBtn">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="admin-main">
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-btn" id="mobileSidebarBtn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+            <p class="topbar-subtitle" id="topbarSubtitle">Overview of events, publishing status, and visitor inquiries</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="preview-pill" title="Temporary in-memory mock data">Preview Mode</span>
+          <button type="button" class="btn btn-primary btn-sm" id="topbarAddEventBtn">
+            + Add Event
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Sections -->
+      <main class="admin-content">
+
+        <!-- =================================================================
+             1. DASHBOARD OVERVIEW
+             ================================================================= -->
+        <section class="admin-view active" id="view-dashboard" aria-label="Dashboard Overview">
+          <!-- 7 Overview Stat Cards -->
+          <div class="stats-grid" id="dashboardStatsGrid">
+            <div class="stat-card">
+              <div class="stat-label">Total Events</div>
+              <div class="stat-value" id="statTotalEvents">0</div>
+              <div class="stat-hint">All drafts &amp; published</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Published Events</div>
+              <div class="stat-value accent" id="statPublishedEvents">0</div>
+              <div class="stat-hint">Visible on Events page</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Upcoming Events</div>
+              <div class="stat-value" id="statUpcomingEvents">0</div>
+              <div class="stat-hint">Scheduled ahead</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Ongoing Events</div>
+              <div class="stat-value success" id="statOngoingEvents">0</div>
+              <div class="stat-hint">Active today</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Past Events</div>
+              <div class="stat-value" id="statPastEvents">0</div>
+              <div class="stat-hint">Completed dates</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Inquiries</div>
+              <div class="stat-value" id="statTotalInquiries">0</div>
+              <div class="stat-hint">Contact form entries</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">New Inquiries</div>
+              <div class="stat-value accent" id="statNewInquiries">0</div>
+              <div class="stat-hint">Awaiting response</div>
+            </div>
+          </div>
+
+          <!-- Recent Events & Recent Inquiries -->
+          <div class="dashboard-panels-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Events</h2>
+                  <p class="panel-subtitle">Latest created or updated events</p>
+                </div>
+                <button type="button" class="text-link-btn" id="dashViewAllEventsBtn">Manage Events →</button>
+              </div>
+              <div class="panel-body" id="recentEventsList"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Inquiries</h2>
+                  <p class="panel-subtitle">Latest Contact Us submissions</p>
+                </div>
+                <button type="button" class="text-link-btn" id="dashViewAllInquiriesBtn">Manage Inquiries →</button>
+              </div>
+              <div class="panel-body" id="recentInquiriesList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             2. EVENTS MANAGEMENT (All Events + Add/Edit Form)
+             ================================================================= -->
+        <section class="admin-view" id="view-events" aria-label="Events Management" hidden>
+          <!-- Sub-view A: All Events List -->
+          <div id="eventsListView">
+            <div class="panel-card">
+              <div class="toolbar-row">
+                <div class="toolbar-search">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="search" id="eventsSearchInput" class="search-input" placeholder="Search events by title or description...">
+                </div>
+
+                <div class="toolbar-filters" role="tablist" aria-label="Filter admin events">
+                  <button type="button" class="filter-chip active" data-event-filter="all">All</button>
+                  <button type="button" class="filter-chip" data-event-filter="published">Published</button>
+                  <button type="button" class="filter-chip" data-event-filter="draft">Draft</button>
+                  <button type="button" class="filter-chip" data-event-filter="upcoming">Upcoming</button>
+                  <button type="button" class="filter-chip" data-event-filter="ongoing">Ongoing</button>
+                  <button type="button" class="filter-chip" data-event-filter="past">Past</button>
+                  <button type="button" class="filter-chip" data-event-filter="unscheduled">Unscheduled</button>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-sm" id="addNewEventBtn">
+                  + Add New Event
+                </button>
+              </div>
+
+              <!-- Desktop Table -->
+              <div class="table-responsive" id="eventsTableWrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>Schedule</th>
+                      <th>Timeline Status</th>
+                      <th>Visibility</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eventsTableBody"></tbody>
+                </table>
+              </div>
+
+              <!-- Mobile Cards -->
+              <div class="mobile-record-list" id="eventsMobileList"></div>
+
+              <!-- Empty State -->
+              <div class="admin-empty-state" id="eventsAdminEmptyState" hidden>
+                <div class="empty-icon-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <h3 class="empty-title">No matching events</h3>
+                <p class="empty-desc">Try clearing your search or filter, or create a new event.</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="eventsEmptyAddBtn">+ Add New Event</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view B: Add / Edit Event Form + Live Public Card Preview -->
+          <div id="eventFormView" hidden>
+            <div class="subview-header">
+              <button type="button" class="btn btn-ghost btn-sm" id="backToEventsBtn">
+                ← Back to All Events
+              </button>
+              <h2 class="subview-title" id="eventFormHeading">Add New Event</h2>
+            </div>
+
+            <div class="editor-layout">
+              <!-- Event Form Card -->
+              <div class="panel-card editor-form-card">
+                <form id="eventEditorForm" novalidate>
+                  <input type="hidden" id="eventEditId">
+
+                  <div class="form-group">
+                    <label for="eventTitleInput" class="form-label">Event Title <span class="required-star">*</span></label>
+                    <input type="text" id="eventTitleInput" class="form-control" placeholder="e.g., Digital Growth Summit 2026" maxlength="120" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">
+                      Event Poster <span class="hint-text">(4:5 ratio recommended • Required for publishing)</span>
+                    </label>
+                    <div class="poster-upload-box" id="posterDropZone">
+                      <input type="file" id="eventPosterFileInput" accept="image/*" hidden>
+                      <div class="poster-upload-controls">
+                        <button type="button" class="btn btn-secondary btn-sm" id="selectPosterBtn">
+                          Upload / Replace Poster
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="useSamplePosterBtn">
+                          Use Sample Poster
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm text-danger" id="removePosterBtn" hidden>
+                          Remove Poster
+                        </button>
+                      </div>
+                      <p class="field-help-text" id="posterFileNameText">
+                        No poster uploaded yet. Upload PNG/JPG/WebP or pick a sample poster to publish.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="eventDescInput" class="form-label">Description <span class="optional-tag">Optional</span></label>
+                    <textarea id="eventDescInput" class="form-control form-textarea" rows="4" placeholder="Short summary of the event. Leave blank to hide description on the public Events page."></textarea>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="eventStartDateInput" class="form-label">Start Date <span class="optional-tag">Optional</span></label>
+                      <input type="date" id="eventStartDateInput" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                      <div class="form-label-row">
+                        <label for="eventEndDateInput" class="form-label">End Date <span class="optional-tag">Optional</span></label>
+                        <button type="button" class="text-link-btn" id="clearDatesBtn">Clear dates</button>
+                      </div>
+                      <input type="date" id="eventEndDateInput" class="form-control">
+                    </div>
+                  </div>
+
+                  <div class="status-preview-bar">
+                    <span>Computed Schedule Status:</span>
+                    <span class="status-pill status-unscheduled" id="editorComputedStatus">Unscheduled</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="eventBookUrlInput" class="form-label">Book Now URL <span class="optional-tag">Optional</span></label>
+                    <input type="url" id="eventBookUrlInput" class="form-control" placeholder="https://example.com/register (leave blank to hide Book Now button)">
+                  </div>
+
+                  <div class="publish-toggle-card">
+                    <div>
+                      <div class="publish-toggle-title">Publish to Public Events Page</div>
+                      <div class="publish-toggle-desc">Published events appear on events.html (requires an uploaded poster).</div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="eventPublishedInput">
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="form-error-banner" id="eventFormErrorBanner" role="alert" hidden></div>
+
+                  <div class="editor-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEventFormBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveEventBtn">Save Event</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Right Column: 4:5 Poster Preview + Adaptive Public Card Preview -->
+              <div class="editor-preview-col">
+                <div class="panel-card">
+                  <div class="panel-header compact">
+                    <div>
+                      <h3 class="panel-title">4:5 Poster Preview</h3>
+                      <p class="panel-subtitle">Fixed 4:5 crop with object-fit: cover</p>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <div class="admin-poster-preview-frame" id="adminPosterPreviewFrame">
+                      <img id="adminPosterPreviewImg" alt="Event poster preview" hidden>
+                      <div class="poster-empty-placeholder" id="adminPosterEmptyPlaceholder">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                          <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <span>4:5 Poster Preview</span>
+                        <small>Required for publishing</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel-card">
+                  <div class="panel-header compact">
+                    <div>
+                      <h3 class="panel-title">Public Card Preview</h3>
+                      <p class="panel-subtitle">Auto-hides missing fields just like events.html</p>
+                    </div>
+                  </div>
+                  <div class="panel-body" id="livePublicCardPreviewContainer"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             3. CONTACT INQUIRIES MANAGEMENT
+             ================================================================= -->
+        <section class="admin-view" id="view-inquiries" aria-label="Contact Inquiries" hidden>
+          <div class="panel-card">
+            <div class="toolbar-row">
+              <div class="toolbar-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="inquiriesSearchInput" class="search-input" placeholder="Search by visitor name, email, phone, or message...">
+              </div>
+
+              <div class="toolbar-filters" role="tablist" aria-label="Filter inquiries by status">
+                <button type="button" class="filter-chip active" data-inquiry-filter="all">All</button>
+                <button type="button" class="filter-chip" data-inquiry-filter="New">New</button>
+                <button type="button" class="filter-chip" data-inquiry-filter="Contacted">Contacted</button>
+                <button type="button" class="filter-chip" data-inquiry-filter="Resolved">Resolved</button>
+              </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="table-responsive" id="inquiriesTableWrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Visitor</th>
+                    <th>Contact</th>
+                    <th>Message</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div class="mobile-record-list" id="inquiriesMobileList"></div>
+
+            <!-- Empty State -->
+            <div class="admin-empty-state" id="inquiriesEmptyState" hidden>
+              <div class="empty-icon-circle" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <h3 class="empty-title">No inquiries found</h3>
+              <p class="empty-desc">No contact inquiries match your current search or status filter.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetInquiriesFilterBtn">Clear Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             4. SETTINGS
+             ================================================================= -->
+        <section class="admin-view" id="view-settings" aria-label="Settings" hidden>
+          <div class="settings-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Admin Profile Information</h2>
+                  <p class="panel-subtitle">Manage display details for your admin workspace (preview UI only)</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <form id="settingsProfileForm" novalidate>
+                  <div class="form-group">
+                    <label for="settingsAdminName" class="form-label">Admin Name</label>
+                    <input type="text" id="settingsAdminName" class="form-control" value="Priti Parmar">
+                  </div>
+                  <div class="form-group">
+                    <label for="settingsAdminEmail" class="form-label">Account Email</label>
+                    <input type="email" id="settingsAdminEmail" class="form-control" value="admin@theelegantmedia.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="settingsNotifyEmail" class="form-label">Inquiry Notification Email</label>
+                    <input type="email" id="settingsNotifyEmail" class="form-control" value="theelegantmedia@gmail.com">
+                    <p class="field-help-text">Future Contact Us submissions will notify this address once backend email integration is enabled.</p>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Update Profile Preview</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Account &amp; Security Overview</h2>
+                  <p class="panel-subtitle">Authentication and backend integration status</p>
+                </div>
+              </div>
+              <div class="panel-body settings-info-stack">
+                <div class="settings-info-row">
+                  <div>
+                    <div class="settings-row-title">Authentication Mode</div>
+                    <div class="settings-row-desc">Mock frontend preview session (in-memory only)</div>
+                  </div>
+                  <span class="status-pill status-upcoming">Preview</span>
+                </div>
+                <div class="settings-info-row">
+                  <div>
+                    <div class="settings-row-title">Database &amp; Media Storage</div>
+                    <div class="settings-row-desc">MongoDB Atlas &amp; Cloudinary (pending backend phase)</div>
+                  </div>
+                  <span class="status-pill status-unscheduled">Not Connected</span>
+                </div>
+                <div class="settings-info-row">
+                  <div>
+                    <div class="settings-row-title">Password &amp; Access Controls</div>
+                    <div class="settings-row-desc">Server-side credential management will be enabled with backend APIs.</div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" disabled title="Available after backend integration">Managed on Server</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODALS (Delete Confirmation, Inquiry Details, Public Card Preview)
+       ======================================================================= -->
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmDeleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="deleteModalTitle">Confirm Deletion</h3>
+        <button type="button" class="modal-close" data-close-modal="confirmDeleteModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteModalMessage" class="modal-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="confirmDeleteModal">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry Detail Modal -->
+  <div class="modal-backdrop" id="inquiryDetailModal" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="inquiryModalTitle">Inquiry Details</h3>
+          <p class="modal-subtitle" id="inquiryModalSubmitted"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="inquiryDetailModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="inquiryModalBody"></div>
+      <div class="modal-footer space-between">
+        <div class="modal-status-group">
+          <label for="inquiryModalStatusSelect" class="form-label inline">Status:</label>
+          <select id="inquiryModalStatusSelect" class="form-control form-select-sm">
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-danger-outline btn-sm" id="inquiryModalDeleteBtn">Delete</button>
+          <button type="button" class="btn btn-primary btn-sm" data-close-modal="inquiryDetailModal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Card Preview Modal -->
+  <div class="modal-backdrop" id="publicPreviewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="previewModalTitle">Public Events Card Preview</h3>
+          <p class="modal-subtitle">Adaptive display based on entered fields</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="publicPreviewModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="publicPreviewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <!-- Admin Script -->
+  <script src="js/admin.js"></script>
+</body>
+</html>

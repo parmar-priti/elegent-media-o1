@@ -1,0 +1,357 @@
+/* ==========================================================================
+   THE ELEGANT MEDIA - EVENTS LISTING PAGE STYLES
+   Extends css/styles.css tokens and typography without altering existing pages
+   ========================================================================== */
+
+/* Active state highlight in mobile drawer */
+.mobile-link.active {
+  color: var(--brand-accent);
+}
+
+/* ==========================================================================
+   EVENTS HERO SECTION
+   ========================================================================== */
+.events-hero {
+  position: relative;
+  padding: 9.5rem 0 4rem;
+  background: radial-gradient(circle at 80% 15%, rgba(235, 18, 62, 0.05) 0%, transparent 55%),
+              radial-gradient(circle at 15% 80%, rgba(235, 18, 62, 0.025) 0%, transparent 50%),
+              var(--bg-primary);
+  text-align: center;
+}
+
+.events-hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.events-hero-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.events-hero-heading .accent-text {
+  color: var(--brand-accent);
+}
+
+.events-hero-subtitle {
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 600px;
+}
+
+/* ==========================================================================
+   EVENTS LISTING & FILTERS SECTION
+   ========================================================================== */
+.events-listing-section {
+  padding: 3.75rem 0 6.5rem;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  min-height: 55vh;
+}
+
+.events-filters-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.events-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background-color: var(--bg-primary);
+  padding: 0.375rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-subtle);
+}
+
+.event-filter-btn {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.event-filter-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+.event-filter-btn:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.event-filter-btn.active {
+  background-color: var(--brand-accent);
+  color: var(--text-inverted);
+  box-shadow: 0 6px 16px -4px rgba(235, 18, 62, 0.35);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   EVENTS GRID & CARDS (Fixed 4:5 Poster Ratio)
+   ========================================================================== */
+.events-grid[hidden] {
+  display: none;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.event-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-smooth),
+              box-shadow var(--transition-smooth),
+              border-color var(--transition-smooth);
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brand-accent-border);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Fixed 4:5 Poster Frame */
+.event-poster-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.event-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.event-card:hover .event-poster-img {
+  transform: scale(1.03);
+}
+
+.event-card-body {
+  padding: 1.5rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.event-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.event-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.event-date svg {
+  color: var(--brand-accent);
+  flex-shrink: 0;
+}
+
+.event-status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  line-height: 1.2;
+}
+
+.event-status-badge.status-upcoming {
+  background-color: var(--brand-accent-light);
+  color: var(--brand-accent);
+  border: 1px solid var(--brand-accent-border);
+}
+
+.event-status-badge.status-ongoing {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.event-status-badge.status-past {
+  background-color: var(--bg-tertiary);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.event-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.event-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.event-card-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.event-book-btn {
+  width: 100%;
+}
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+.events-empty-state[hidden] {
+  display: none;
+}
+
+.events-empty-state {
+  max-width: 560px;
+  margin: 1rem auto 0;
+  background-color: var(--bg-primary);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 3.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-subtle);
+}
+
+.events-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--brand-accent-light);
+  color: var(--brand-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+.events-empty-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.625rem;
+}
+
+.events-empty-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .events-hero {
+    padding: 7.75rem 0 3rem;
+  }
+
+  .events-listing-section {
+    padding: 2.75rem 0 4.5rem;
+  }
+
+  .events-filters-wrapper {
+    justify-content: center;
+    overflow-x: visible;
+    margin-bottom: 2.25rem;
+  }
+
+  .events-filters {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+  }
+
+  .event-filter-btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.8125rem;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-hero-heading {
+    font-size: 2.15rem;
+  }
+
+  .event-card-body {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .events-empty-state {
+    padding: 2.5rem 1.25rem;
+  }
+}

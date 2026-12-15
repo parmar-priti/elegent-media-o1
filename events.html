@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — The Elegant Media</title>
+  <meta name="description" content="Discover upcoming, ongoing, and past creative events, brand showcases, and workshops curated by The Elegant Media.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/events.css">
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY NAVBAR
+       ======================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <!-- Authentic Logo & Brand Identity -->
+      <a href="index.html#home" class="brand-logo-link" aria-label="The Elegant Media Home">
+        <img src="assets/logo.png" alt="The Elegant Media" class="brand-logo-img">
+      </a>
+
+      <!-- Desktop Nav Items -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#process" class="nav-link">Process</a></li>
+          <li><a href="events.html" class="nav-link active" aria-current="page">Events</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right CTA -->
+      <div class="nav-cta">
+        <a href="index.html#contact" class="btn btn-primary">
+          Get Started <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer & Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+  <aside class="mobile-menu-drawer" id="mobileMenuDrawer" aria-label="Mobile Navigation">
+    <div style="margin-bottom: 2rem;">
+      <img src="assets/logo.png" alt="The Elegant Media Logo" style="height: 48px; width: auto; object-fit: contain;">
+    </div>
+    <ul class="mobile-links">
+      <li><a href="index.html#home" class="mobile-link">Home</a></li>
+      <li><a href="index.html#services" class="mobile-link">Services</a></li>
+      <li><a href="index.html#about" class="mobile-link">About</a></li>
+      <li><a href="index.html#process" class="mobile-link">Process</a></li>
+      <li><a href="events.html" class="mobile-link active" aria-current="page">Events</a></li>
+      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="index.html#contact" class="btn btn-primary mobile-drawer-cta" style="width: 100%;">
+        Get Started <span class="btn-arrow">→</span>
+      </a>
+      <div style="font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">
+        theelegantmedia@gmail.com
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- =====================================================================
+         EVENTS HERO SECTION
+         ===================================================================== -->
+    <section class="events-hero">
+      <div class="container">
+        <div class="events-hero-inner reveal active">
+          <div class="section-tag">Events &amp; Experiences</div>
+          <h1 class="events-hero-heading">Discover Our <span class="accent-text">Events</span></h1>
+          <p class="events-hero-subtitle">
+            Curated brand showcases, creative workshops, and digital leadership gatherings designed to connect ideas with impact.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EVENTS FILTER & LISTING SECTION
+         ===================================================================== -->
+    <section class="events-listing-section" aria-label="Events Listing">
+      <div class="container">
+        <!-- Event Filters (All Events, Upcoming, Ongoing, Past Events) -->
+        <div class="events-filters-wrapper">
+          <div class="events-filters" role="tablist" aria-label="Filter events by schedule">
+            <button type="button" class="event-filter-btn active" data-filter="all" role="tab" aria-selected="true">
+              All Events
+            </button>
+            <button type="button" class="event-filter-btn" data-filter="upcoming" role="tab" aria-selected="false">
+              Upcoming
+            </button>
+            <button type="button" class="event-filter-btn" data-filter="ongoing" role="tab" aria-selected="false">
+              Ongoing
+            </button>
+            <button type="button" class="event-filter-btn" data-filter="past" role="tab" aria-selected="false">
+              Past Events
+            </button>
+          </div>
+        </div>
+
+        <!-- Event Cards Grid -->
+        <div class="events-grid" id="eventsGrid" aria-live="polite"></div>
+
+        <!-- Professional Empty State -->
+        <div class="events-empty-state" id="eventsEmptyState" hidden>
+          <div class="events-empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <h2 class="events-empty-title" id="eventsEmptyTitle">No Events Found</h2>
+          <p class="events-empty-desc" id="eventsEmptyDesc">
+            There are currently no events scheduled under this view. Check back soon for new experiences.
+          </p>
+          <button type="button" class="btn btn-secondary" id="eventsResetFilterBtn" hidden>
+            View All Events <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+
+        <!-- Brand identity -->
+        <div class="footer-brand">
+          <a href="index.html#home" class="brand-logo-link" style="margin-bottom: 1.25rem;">
+            <img src="assets/logo.png" alt="The Elegant Media Logo" class="footer-logo-img">
+          </a>
+          <div class="footer-tagline">
+            Digital Marketing • Creative • Technology
+          </div>
+          <p class="footer-desc">
+            Building stronger digital experiences through strategy, creativity and thoughtful execution.
+          </p>
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html#home" class="footer-nav-link">Home</a></li>
+            <li><a href="index.html#services" class="footer-nav-link">Services</a></li>
+            <li><a href="index.html#about" class="footer-nav-link">About</a></li>
+            <li><a href="index.html#process" class="footer-nav-link">Process</a></li>
+            <li><a href="events.html" class="footer-nav-link">Events</a></li>
+            <li><a href="index.html#contact" class="footer-nav-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Links (Clickable) -->
+        <div class="footer-contact">
+          <h4 class="footer-heading">Contact Direct</h4>
+          <div class="footer-contact-list">
+            <a href="tel:+918238823882" class="footer-contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              +91 8238823882
+            </a>
+            <a href="mailto:theelegantmedia@gmail.com" class="footer-contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              theelegantmedia@gmail.com
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>© 2026 The Elegant Media. All Rights Reserved.</div>
+        <div class="footer-legal-links">
+          <a href="#" id="privacyPolicyTrigger" class="footer-legal-link">Privacy Policy</a>
+          <span>|</span>
+          <a href="#" id="termsTrigger" class="footer-legal-link">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       LEGAL MODAL DIALOG
+       ======================================================================= -->
+  <div class="modal-overlay" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close dialog">✕</button>
+      <h3 class="modal-title" id="modalTitle">Legal</h3>
+      <div class="modal-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>
